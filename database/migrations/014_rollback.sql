@@ -1,0 +1,2 @@
+UPDATE vehicles SET status=previous_status WHERE status='deleted' AND previous_status IS NOT NULL;
+ALTER TABLE vehicles DROP INDEX idx_seller_deleted,DROP COLUMN previous_status,DROP COLUMN deleted_at;

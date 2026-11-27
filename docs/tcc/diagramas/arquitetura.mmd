@@ -1,0 +1,10 @@
+flowchart LR
+  C[Cliente] --> R[public/index.php]
+  R --> B[src/bootstrap.php]
+  R --> CT[Controlador]
+  CT --> S[Serviços]
+  CT --> RP[Repositório de busca]
+  S --> DB[(MySQL/MariaDB)]
+  RP --> DB
+  CT --> V[Views PHP]
+  V --> C

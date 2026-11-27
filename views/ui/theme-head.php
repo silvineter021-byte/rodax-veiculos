@@ -1,0 +1,1 @@
+<script nonce="<?= e(csp_nonce()) ?>">try{var t=localStorage.getItem('rodax-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>

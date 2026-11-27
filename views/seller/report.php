@@ -1,0 +1,11 @@
+<?php $title='Relatório do vendedor | RODAX'; ?>
+<section class="print-sheet report-sheet">
+  <div class="print-actions"><a href="/painel">← Voltar ao painel</a><button type="button" data-print-page>Imprimir / Salvar como PDF</button></div>
+  <p class="print-brand">RODAX</p><h1>Relatório do vendedor</h1><p>Período: <?= e(\Rodax\Services\SellerReport::date($start)) ?> a <?= e(\Rodax\Services\SellerReport::date($end)) ?></p>
+  <div class="report-summary"><p><b><?= (int)$salesSummary['quantity'] ?></b> vendas</p><p><b><?= money($salesSummary['total']) ?></b> vendido</p><p><b><?= money($salesSummary['average']) ?></b> ticket médio</p><p><b><?= (int)$counts['active'] ?></b> ativos · <b><?= (int)$counts['paused'] ?></b> pausados · <b><?= (int)$counts['sold'] ?></b> vendidos</p></div>
+  <h2>Vendas do período</h2>
+  <?php if(!$salesRows): ?><p>Nenhuma venda neste período.</p><?php else: ?><table><thead><tr><th>Data</th><th>Veículo</th><th>Preço anunciado</th><th>Valor vendido</th><th>Diferença</th></tr></thead><tbody><?php foreach($salesRows as $v): ?><tr><td><?= e(\Rodax\Services\SellerReport::date($v['data_venda'])) ?></td><td><?= e($v['make'].' '.$v['model'].' '.$v['year_model']) ?></td><td><?= money($v['price']) ?></td><td><?= money($v['valor_venda']) ?></td><td><?= money((float)$v['valor_venda']-(float)$v['price']) ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
+  <h2>Anúncios</h2>
+  <?php if(!$vehicles): ?><p>Você não possui anúncios para listar.</p><?php else: ?><table><thead><tr><th>Veículo</th><th>Status</th><th>Preço</th><th>Visitas</th><th>Favoritos</th><th>Conversas</th><th>Qualidade</th></tr></thead><tbody><?php foreach($vehicles as $v): ?><tr><td><?= e($v['make'].' '.$v['model'].' '.$v['year_model']) ?></td><td><?= e(\Rodax\Services\SellerReport::status($v['status'])) ?></td><td><?= money($v['price']) ?></td><td><?= (int)$v['views'] ?></td><td><?= (int)$v['favorites'] ?></td><td><?= (int)$v['conversations'] ?></td><td><?= (int)$v['quality']['score'] ?>/100</td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
+  <?php if($salesLimited||$vehiclesLimited): ?><p>Relatório limitado a <?= (int)\Rodax\Services\SellerReport::MAX_ROWS ?> linhas por tabela.</p><?php endif; ?>
+</section>

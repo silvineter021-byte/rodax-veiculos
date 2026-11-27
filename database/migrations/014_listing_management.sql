@@ -1,0 +1,1 @@
+ALTER TABLE vehicles ADD COLUMN deleted_at DATETIME NULL, ADD COLUMN previous_status ENUM('active','paused','sold') NULL, ADD INDEX idx_seller_deleted(seller_id,status,deleted_at);

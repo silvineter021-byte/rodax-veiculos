@@ -1,0 +1,76 @@
+/* ==========================================================================
+   RODAX LEGAL PAGES (Termos de Uso, Privacidade, Consentimento)
+   ========================================================================== */
+
+.legal-consent {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px !important;
+  line-height: 1.55;
+  color: var(--ui-text);
+}
+
+.legal-consent input {
+  flex: 0 0 auto;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 2px 0 0 !important;
+  accent-color: var(--ui-primary);
+}
+
+.legal-consent a,
+.legal-page a {
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 24px 90px;
+  color: var(--ui-text);
+}
+
+.legal-page h1 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 36px;
+  color: var(--ui-text);
+  letter-spacing: -1px;
+  margin: 8px 0 16px;
+}
+
+.legal-page h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ui-text);
+  margin: 32px 0 12px;
+}
+
+.legal-page p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ui-text);
+  margin: 0 0 16px;
+}
+
+.legal-page .legal-updated {
+  font-size: 13px;
+  color: var(--ui-muted);
+  margin-bottom: 32px;
+}
+
+@media (max-width: 600px) {
+  .legal-page {
+    padding: 36px 16px 60px;
+  }
+  .legal-page h1 {
+    font-size: 28px;
+  }
+  .legal-page h2 {
+    font-size: 18px;
+  }
+}

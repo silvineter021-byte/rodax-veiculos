@@ -1,0 +1,23 @@
+# Configuração local: nunca envie senhas, tokens ou chaves.
+.env
+.env.*
+!.env.example
+
+# Dados locais, sessões, logs e dumps do banco.
+/backups/
+/storage/*
+!/storage/.gitkeep
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/.gitkeep
+*.log
+
+# Ferramentas e arquivos temporários.
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+/.idea/
+/.vscode/
+/.phpunit.cache/
+/node_modules/

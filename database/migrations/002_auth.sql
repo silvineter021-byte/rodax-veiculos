@@ -1,0 +1,3 @@
+USE rodax;
+ALTER TABLE users ADD COLUMN document_number VARCHAR(14) NULL UNIQUE AFTER account_type, ADD COLUMN company_name VARCHAR(180) NULL AFTER full_name, ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT TRUE AFTER state_code;
+CREATE TABLE IF NOT EXISTS login_attempts (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, email_key CHAR(64) NOT NULL, attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_login_attempts(email_key,attempted_at)) ENGINE=InnoDB;

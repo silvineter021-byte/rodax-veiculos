@@ -1,0 +1,1 @@
+<?php if(!empty($v['price_reduced'])): ?><span class="vehicle-badge price-reduced-badge">Preço reduzido</span><?php endif; ?><?php if(($v['status']??'')==='sold'): ?><span class="vehicle-badge sold-badge">Vendido</span><?php endif; ?>

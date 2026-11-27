@@ -1,0 +1,20 @@
+erDiagram
+  USERS ||--o{ VEHICLES : publica
+  USERS ||--o{ FAVORITES : mantem
+  USERS ||--o{ CONVERSATIONS : participa
+  USERS ||--o{ MESSAGES : envia
+  USERS ||--o{ PRICE_HISTORY : altera
+  USERS ||--o{ NOTIFICATIONS : recebe
+  USERS ||--o{ MODERATION_REPORTS : registra
+  USERS ||--o{ MODERATION_ACTIONS : executa
+  VEHICLES ||--o{ VEHICLE_PHOTOS : possui
+  VEHICLES ||--o{ VEHICLE_VIEWS : recebe
+  VEHICLES ||--o{ FAVORITES : e_favoritado
+  VEHICLES ||--o{ CONVERSATIONS : origina
+  CONVERSATIONS ||--o{ MESSAGES : contem
+  VEHICLES ||--o{ PRICE_HISTORY : possui
+  VEHICLES ||--o{ MODERATION_REPORTS : recebe
+  VEHICLES ||--o{ MODERATION_ACTIONS : afeta
+  VEHICLES ||--o{ VEHICLE_EQUIPMENTS : utiliza
+  EQUIPMENT ||--o{ VEHICLE_EQUIPMENTS : compoe
+  EQUIPMENT ||--o{ EQUIPMENT_VEHICLE_TYPES : restringe

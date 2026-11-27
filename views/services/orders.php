@@ -1,0 +1,2 @@
+<?php $title='Pedidos de serviços | RODAX'; ?>
+<section class="services-page"><h1>Pedidos</h1><?php if(!$orders): ?><div class="empty-state">Nenhum pedido de serviço.</div><?php else: ?><div class="services-list"><?php foreach($orders as $o): ?><a class="ui-card service-order-card" href="/services/pedidos/<?= (int)$o['id'] ?>"><h2>Pedido #<?= (int)$o['id'] ?> · <?= e($o['title']) ?></h2><p><?= e($o['display_name']) ?> · <?= e($o['status']) ?></p><strong><?= money($o['total_cents']/100) ?></strong></a><?php endforeach; ?></div><?php endif; ?></section>

@@ -1,0 +1,543 @@
+
+
+/* ==========================================================================
+   RODAX UI COMPONENTS (Fase 1: Base e Componentes)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BOTÕES (Primário, Secundário, Fantasma, Pequeno, Estados)
+   -------------------------------------------------------------------------- */
+.ui-button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-primary);
+  color: var(--ui-on-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease, color .15s ease, border-color .15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ui-button:hover,
+.button:hover {
+  background-color: var(--ui-primary-hover);
+  color: var(--ui-on-primary);
+  transform: translateY(-1px);
+}
+
+.ui-button:active,
+.button:active {
+  transform: translateY(0);
+}
+
+.ui-button:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+/* Botão Secundário / Outline */
+.ui-button--secondary,
+.button-secondary,
+.button-outline {
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-control-border);
+}
+
+.ui-button--secondary:hover,
+.button-secondary:hover,
+.button-outline:hover {
+  background-color: var(--ui-surface-2);
+  border-color: var(--ui-text);
+  color: var(--ui-text);
+  transform: translateY(-1px);
+}
+
+/* Botão Fantasma / Ghost */
+.ui-button--ghost,
+.button-ghost,
+.button-muted {
+  background-color: transparent;
+  color: var(--ui-text);
+  border-color: transparent;
+}
+
+.ui-button--ghost:hover,
+.button-ghost:hover,
+.button-muted:hover {
+  background-color: var(--ui-surface-2);
+  color: var(--ui-selected);
+  transform: none;
+}
+
+/* Botão Pequeno */
+.button-small,
+.button--sm,
+.ui-button--sm {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: var(--ui-radius-sm, 8px);
+}
+
+/* Botão de Perigo */
+.button-danger,
+.ui-button--danger {
+  background-color: var(--ui-danger-bg);
+  color: var(--ui-danger);
+  border-color: var(--ui-danger);
+}
+
+.button-danger:hover,
+.ui-button--danger:hover {
+  background-color: var(--ui-danger);
+  color: #FFFFFF;
+}
+
+/* Botão de Ícone */
+.ui-button--icon {
+  padding: 10px;
+  min-width: 44px;
+}
+
+/* Estados Desabilitados */
+.ui-button:disabled,
+.button:disabled,
+.ui-button[aria-disabled="true"],
+.button[aria-disabled="true"],
+.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. CAMPOS, SELECTS E FORMULÁRIOS
+   -------------------------------------------------------------------------- */
+.ui-field,
+.form-field {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ui-text);
+  margin-bottom: 16px;
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 11px 15px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--ui-muted);
+  opacity: 1;
+}
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ui-selected-border);
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-input:disabled,
+.ui-select:disabled,
+.ui-textarea:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--ui-surface-2);
+}
+
+.ui-input[aria-invalid="true"],
+input:invalid:not(:placeholder-shown) {
+  border-color: var(--ui-danger);
+}
+
+textarea,
+.ui-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   3. CARDS (Cantos 12-16px, Sombras Suaves no Claro, Bordas no Escuro)
+   -------------------------------------------------------------------------- */
+.ui-card,
+.card,
+.auth-card,
+.moderation-card,
+.quality-card,
+.dashboard-panel {
+  padding: 24px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.ui-card--interactive:hover,
+.card--interactive:hover {
+  border-color: var(--ui-control-border);
+  transform: translateY(-2px);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+.ui-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ui-text);
+  letter-spacing: -0.5px;
+}
+
+/* --------------------------------------------------------------------------
+   4. SELOS E BADGES
+   -------------------------------------------------------------------------- */
+.ui-badge,
+.badge,
+.image-tag,
+.price-reduced-badge,
+.vehicle-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-pill, 9999px);
+  background-color: var(--ui-surface-2);
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ui-badge--accent,
+.price-reduced-badge {
+  color: var(--ui-selected);
+  background-color: var(--ui-selected-bg);
+  border-color: var(--ui-selected-border);
+}
+
+.ui-badge--success {
+  color: var(--ui-success);
+  background-color: var(--ui-success-bg);
+  border-color: var(--ui-success);
+}
+
+.ui-counter {
+  font-size: 12px;
+  padding: 2px 8px;
+  min-width: 22px;
+  justify-content: center;
+  border-radius: var(--ui-radius-pill, 9999px);
+  background-color: var(--ui-surface-2);
+  color: var(--ui-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. ALERTAS E MENSAGENS DE STATUS
+   -------------------------------------------------------------------------- */
+.ui-alert,
+.alert,
+.site-flash,
+.flash-success,
+.flash-error,
+.anti-scam-warning,
+.chat-warning {
+  padding: 16px 20px;
+  border: 1px solid var(--ui-border);
+  border-left-width: 5px;
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-surface-2);
+  color: var(--ui-text);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ui-alert--success,
+.flash-success,
+.site-flash.is-success {
+  color: var(--ui-success);
+  background-color: var(--ui-success-bg);
+  border-color: var(--ui-success);
+}
+
+.ui-alert--danger,
+.flash-error,
+.site-flash.is-error,
+.form-error {
+  color: var(--ui-danger);
+  background-color: var(--ui-danger-bg);
+  border-color: var(--ui-danger);
+}
+
+.ui-alert--warning,
+.chat-warning,
+.anti-scam-warning {
+  color: var(--ui-warning);
+  background-color: var(--ui-warning-bg);
+  border-color: var(--ui-warning);
+}
+
+/* --------------------------------------------------------------------------
+   6. ABAS (TABS)
+   -------------------------------------------------------------------------- */
+.ui-tabs,
+.tabs,
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ui-tabs a,
+.ui-tabs button,
+.tabs a,
+.tabs button {
+  padding: 10px 18px;
+  min-height: 44px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-surface);
+  color: var(--ui-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+}
+
+.ui-tabs a:hover,
+.ui-tabs button:hover,
+.tabs a:hover,
+.tabs button:hover {
+  background-color: var(--ui-surface-2);
+  color: var(--ui-text);
+}
+
+.ui-tabs [aria-current="page"],
+.ui-tabs [aria-selected="true"],
+.ui-tabs .is-active,
+.tabs .is-active {
+  border-color: var(--ui-selected-border);
+  color: var(--ui-selected);
+  background-color: var(--ui-selected-bg);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   7. PAGINAÇÃO
+   -------------------------------------------------------------------------- */
+.ui-pagination,
+.pagination,
+.table-pagination,
+.moderation-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.ui-pagination a,
+.ui-pagination button,
+.pagination a,
+.table-pagination a,
+.moderation-pagination a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius, 14px);
+  color: var(--ui-text);
+  background-color: var(--ui-surface);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .15s ease;
+}
+
+.ui-pagination a:hover,
+.pagination a:hover,
+.table-pagination a:hover {
+  background-color: var(--ui-surface-2);
+  border-color: var(--ui-text);
+}
+
+.ui-pagination [aria-current="page"],
+.pagination [aria-current="page"],
+.pagination .is-current {
+  background-color: var(--ui-selected-bg);
+  border-color: var(--ui-selected-border);
+  color: var(--ui-selected);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   8. TABELAS
+   -------------------------------------------------------------------------- */
+.ui-table-wrap,
+.table-wrap,
+.seller-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 14px);
+  background-color: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+  margin: 20px 0;
+}
+
+.ui-table,
+.table,
+.seller-table,
+.compare-table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.ui-table th,
+.seller-table th,
+.compare-table th {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ui-border);
+  background-color: var(--ui-surface-2);
+  color: var(--ui-muted);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ui-table td,
+.seller-table td,
+.compare-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text);
+}
+
+.ui-table tr:last-child td,
+.seller-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ui-table tbody tr:hover,
+.seller-table tbody tr:hover {
+  background-color: var(--ui-surface-2);
+}
+
+/* --------------------------------------------------------------------------
+   9. SKELETON (Carregamento / Listas)
+   -------------------------------------------------------------------------- */
+.ui-skeleton,
+.skeleton {
+  height: 18px;
+  border-radius: var(--ui-radius-sm, 8px);
+  background-color: var(--ui-surface-2);
+  animation: ui-pulse 1.6s ease-in-out infinite;
+}
+
+.ui-skeleton--image {
+  height: 200px;
+  border-radius: var(--ui-radius, 14px);
+}
+
+.ui-skeleton--title {
+  width: 65%;
+  height: 24px;
+}
+
+.ui-skeleton--text {
+  width: 90%;
+  height: 16px;
+  margin: 8px 0;
+}
+
+@keyframes ui-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. ACESSIBILIDADE: PREFERS-REDUCED-MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

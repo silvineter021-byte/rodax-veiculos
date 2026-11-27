@@ -1,0 +1,3 @@
+#vehicle-publish-form [hidden]{display:none!important}
+#vehicle-publish-form [data-manual-fields]{padding:1rem;background:#f4f8fb;border-radius:10px}
+#vehicle-publish-form [data-manual-fields] label{display:block;margin:.75rem 0}
